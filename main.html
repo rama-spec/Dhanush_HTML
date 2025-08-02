@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zyvloo - Your World, Delivered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'display': ['Space Grotesk', 'system-ui', 'sans-serif'],
+            'serif': ['Playfair Display', 'serif']
+          },
+          colors: {
+            'zyvloo': {
+              50: '#eff6ff',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a'
+            },
+            'dark': {
+              950: '#0c0a09',
+              900: '#1c1917',
+              800: '#292524',
+              700: '#44403c',
+              600: '#57534e',
+              500: '#78716c',
+              400: '#a8a29e',
+              300: '#d6d3d1',
+              200: '#e7e5e4',
+              100: '#f5f5f4',
+              50: '#fafaf9'
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-in-out',
+            'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
+            'float': 'float 4s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'bounce-slow': 'bounce 2s infinite',
+            'spin-slow': 'spin 8s linear infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+            'morph': 'morph 6s ease-in-out infinite',
+            'drift': 'drift 20s ease-in-out infinite',
+          },
+          backgroundImage: {
+            'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+            'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Dark Mode Theme Switching */
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Custom Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes glow {
+      from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+      to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.3); }
+    }
+    
+    @keyframes morph {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    }
+    
+    @keyframes drift {
+      0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+      33% { transform: translateX(30px) translateY(-30px) rotate(120deg); }
+      66% { transform: translateX(-20px) translateY(20px) rotate(240deg); }
+    }
+
+    /* Glassmorphism Effects */
+    .glass-dark {
+      background: rgba(17, 25, 40, 0.75);
+      backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.125);
+    }
+    
+    .glass-light {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* Gradient Backgrounds */
+    .bg-cosmic-dark {
+      background: radial-gradient(circle at 20% 80%, #120078 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, #4c1d95 0%, transparent 50%),
+                  radial-gradient(circle at 40% 40%, #1e293b 0%, transparent 50%),
+                  #0f172a;
+    }
+    
+    .bg-cosmic-light {
+      background: radial-gradient(circle at 20% 80%, #dbeafe 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, #e0e7ff 0%, transparent 50%),
+                  radial-gradient(circle at 40% 40%, #f1f5f9 0%, transparent 50%),
+                  #ffffff;
+    }
+
+    /* Organic Shapes */
+    .organic-shape {
+      clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+    
+    .blob-shape {
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    }
+
+    /* Advanced Hover Effects */
+    .hover-lift {
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(45deg, #2563eb, #7c3aed);
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-dark-950 text-gray-800 dark:text-dark-200 antialiased transition-all duration-300">
+
+  <!-- Floating Decorative Elements -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute top-10 left-10 w-32 h-32 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full blur-3xl animate-drift"></div>
+    <div class="absolute top-1/3 right-20 w-24 h-24 bg-gradient-to-r from-pink-400/20 to-red-400/20 blob-shape blur-2xl animate-bounce-slow"></div>
+    <div class="absolute bottom-20 left-1/4 w-40 h-40 bg-gradient-to-r from-green-400/20 to-teal-400/20 organic-shape blur-3xl animate-pulse-slow"></div>
+    <div class="absolute bottom-1/3 right-10 w-28 h-28 bg-gradient-to-r from-yellow-400/20 to-orange-400/20 rounded-full blur-2xl animate-float"></div>
+  </div>
+
+  <!-- Modern Announcement Bar -->
+  <div class="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 dark:from-purple-900 dark:via-blue-900 dark:to-indigo-900 text-white text-center py-4 overflow-hidden z-10" role="alert" aria-live="polite">
+    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-pulse-slow"></div>
+    <div class="relative z-10 animate-slide-up">
+      <p class="text-sm font-medium tracking-wide flex items-center justify-center space-x-2">
+        <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+        <span class="font-semibold">GRAND OPENING CELEBRATION</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="hidden sm:inline">15% OFF your first order</span>
+        <span class="inline-block px-3 py-1 mx-2 glass-light rounded-full text-xs font-bold tracking-widest backdrop-blur-sm">ZYVLOO15</span>
+        <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Ultra-Modern Header -->
+  <header class="sticky top-0 z-50 transition-all duration-300">
+    <div class="glass-light dark:glass-dark border-b border-gray-200/20 dark:border-dark-700/30">
+      <nav class="container mx-auto px-6 py-4" aria-label="Main navigation">
+        <div class="flex justify-between items-center">
+          <!-- Enhanced Logo -->
+          <a href="#" class="flex items-center space-x-3 group" aria-label="Zyvloo Home">
+            <div class="relative">
+              <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 dark:from-blue-400 dark:to-purple-500 rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:animate-glow transition-all duration-300 shadow-lg">
+                <span class="text-white font-bold text-xl font-display">Z</span>
+              </div>
+              <div class="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full animate-pulse"></div>
+            </div>
+            <div>
+              <span class="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent font-display">Zyvloo</span>
+              <div class="text-xs text-gray-500 dark:text-dark-400 font-medium -mt-1">Premium Shopping</div>
+            </div>
+          </a>
+
+          <!-- Enhanced Desktop Navigation -->
+          <ul class="hidden lg:flex items-center space-x-8">
+            <li><a href="#" class="group relative font-medium text-gray-700 dark:text-dark-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300">
+              <span class="relative z-10">Groceries</span>
+              <div class="absolute inset-0 bg-blue-50 dark:bg-blue-900/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+              <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></div>
+            </a></li>
+            <li><a href="#" class="group relative font-medium text-gray-700 dark:text-dark-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300">
+              <span class="relative z-10">Electronics</span>
+              <div class="absolute inset-0 bg-blue-50 dark:bg-blue-900/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+              <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></div>
+            </a></li>
+            <li><a href="#" class="group relative font-medium text-gray-700 dark:text-dark-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300">
+              <span class="relative z-10">Fashion</span>
+              <div class="absolute inset-0 bg-blue-50 dark:bg-blue-900/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+              <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></div>
+            </a></li>
+            <li><a href="#" class="group relative font-medium text-gray-700 dark:text-dark-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300">
+              <span class="relative z-10">Home & Kitchen</span>
+              <div class="absolute inset-0 bg-blue-50 dark:bg-blue-900/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+              <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></div>
+            </a></li>
+            <li>
+              <a href="#" class="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-500 dark:to-purple-500 text-white px-6 py-3 rounded-2xl font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300 hover:animate-glow">
+                Shop All
+              </a>
+            </li>
+          </ul>
+
+          <!-- Dark Mode Toggle & Mobile Menu -->
+          <div class="flex items-center space-x-4">
+            <!-- Dark Mode Toggle -->
+            <button onclick="toggleDarkMode()" class="p-3 rounded-2xl glass-light dark:glass-dark hover:scale-110 transition-all duration-300 group" aria-label="Toggle dark mode">
+              <svg class="w-5 h-5 text-gray-600 dark:text-dark-300 group-hover:text-yellow-500 dark:group-hover:text-yellow-400 transition-colors duration-300" fill="currentColor" viewBox="0 0 20 20">
+                <path class="dark:hidden" d="M10 2L13.09 8.26L20 9L14 14.74L15.18 21.02L10 17.77L4.82 21.02L6 14.74L0 9L6.91 8.26L10 2Z"/>
+                <path class="hidden dark:block" d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+              </svg>
+            </button>
+
+            <!-- Mobile Menu Button -->
+            <div class="lg:hidden">
+              <button class="p-3 rounded-2xl glass-light dark:glass-dark hover:scale-110 transition-all duration-300" aria-label="Open menu">
+                <svg class="w-6 h-6 text-gray-700 dark:text-dark-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Futuristic Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-cosmic-light dark:bg-cosmic-dark" aria-label="Hero banner">
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-purple-900/20 to-indigo-900/20 dark:from-blue-500/10 dark:via-purple-500/10 dark:to-indigo-500/10"></div>
+      
+      <!-- Animated Background Elements -->
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-blue-400/30 to-purple-400/30 dark:from-blue-300/20 dark:to-purple-300/20 rounded-full blur-3xl animate-morph"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-pink-400/30 to-rose-400/30 dark:from-pink-300/20 dark:to-rose-300/20 blob-shape blur-2xl animate-spin-slow"></div>
+      
+      <div class="relative z-10 text-center px-6 max-w-6xl mx-auto animate-fade-in">
+        <div class="mb-8">
+          <span class="inline-block px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/50 dark:to-purple-900/50 text-blue-800 dark:text-blue-300 rounded-full text-sm font-semibold mb-6 glass-light dark:glass-dark">
+            ✨ Welcome to the Future of Shopping
+          </span>
+        </div>
+        
+        <h1 class="text-6xl md:text-8xl font-bold font-display mb-8 leading-tight">
+          <span class="bg-gradient-to-r from-gray-900 via-blue-900 to-purple-900 dark:from-white dark:via-blue-100 dark:to-purple-100 bg-clip-text text-transparent">
+            Everything You Need,
+          </span>
+          <br>
+          <span class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent animate-glow">
+            Crafted with Love
+          </span>
+        </h1>
+        
+        <p class="text-xl md:text-2xl mb-12 text-gray-600 dark:text-dark-300 font-light leading-relaxed max-w-4xl mx-auto">
+          Experience the next generation of premium shopping with AI-powered recommendations, 
+          <span class="font-medium text-blue-600 dark:text-blue-400">sustainable sourcing</span>, 
+          and lightning-fast delivery that redefines convenience
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+          <a href="#" class="group relative bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-500 dark:to-purple-500 text-white font-semibold py-5 px-10 rounded-2xl text-lg hover:shadow-2xl transition-all duration-300 flex items-center space-x-3 hover-lift">
+            <span>Explore Collections</span>
+            <div class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center group-hover:rotate-90 transition-transform duration-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </div>
+          </a>
+          
+          <a href="#" class="group glass-light dark:glass-dark text-gray-800 dark:text-dark-200 font-medium py-5 px-10 rounded-2xl text-lg hover:scale-105 transition-all duration-300 flex items-center space-x-3">
+            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832L14 10.202a1 1 0 000-1.65l-4.445-2.384z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <span>Watch Our Story</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Revolutionary Category Showcase -->
+    <section class="py-24 bg-white dark:bg-dark-950 transition-colors duration-300" aria-labelledby="explore-categories">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-20 animate-slide-up">
+          <h2 id="explore-categories" class="text-5xl md:text-6xl font-bold font-display mb-6 text-gray-900 dark:text-white">
+            <span class="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">Discover</span> Our Universe
+          </h2>
+          <p class="text-xl text-gray-600 dark:text-dark-300 max-w-3xl mx-auto font-light leading-relaxed">
+            Each category is a gateway to premium experiences, carefully curated for the modern lifestyle
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Ultra-Modern Category Cards -->
+          <div class="group cursor-pointer animate-slide-up">
+            <div class="relative overflow-hidden rounded-3xl hover-lift bg-gradient-to-br from-green-50 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20 border border-green-200/50 dark:border-green-800/30">
+              <div class="p-8 text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-lg">
+                  <span class="text-3xl">🥬</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white font-display">Fresh Groceries</h3>
+                <p class="text-gray-600 dark:text-dark-300 text-sm mb-4">Farm to table freshness with sustainable sourcing</p>
+                <div class="flex items-center justify-center text-green-600 dark:text-green-400 font-medium text-sm">
+                  <span>Explore</span>
+                  <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-r from-green-500/0 to-green-500/10 group-hover:from-green-500/10 group-hover:to-green-500/20 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.1s;">
+            <div class="relative overflow-hidden rounded-3xl hover-lift bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200/50 dark:border-blue-800/30">
+              <div class="p-8 text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-lg">
+                  <span class="text-3xl">📱</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white font-display">Smart Electronics</h3>
+                <p class="text-gray-600 dark:text-dark-300 text-sm mb-4">Cutting-edge technology for modern living</p>
+                <div class="flex items-center justify-center text-blue-600 dark:text-blue-400 font-medium text-sm">
+                  <span>Explore</span>
+                  <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-r from-blue-500/0 to-blue-500/10 group-hover:from-blue-500/10 group-hover:to-blue-500/20 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.2s;">
+            <div class="relative overflow-hidden rounded-3xl hover-lift bg-gradient-to-br from-pink-50 to-rose-100 dark:from-pink-900/20 dark:to-rose-900/20 border border-pink-200/50 dark:border-pink-800/30">
+              <div class="p-8 text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-lg">
+                  <span class="text-3xl">👗</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white font-display">Premium Fashion</h3>
+                <p class="text-gray-600 dark:text-dark-300 text-sm mb-4">Designer collections that define elegance</p>
+                <div class="flex items-center justify-center text-pink-600 dark:text-pink-400 font-medium text-sm">
+                  <span>Explore</span>
+                  <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-r from-pink-500/0 to-pink-500/10 group-hover:from-pink-500/10 group-hover:to-pink-500/20 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <div class="group cursor-pointer animate-slide-up" style="animation-delay: 0.3s;">
+            <div class="relative overflow-hidden rounded-3xl hover-lift bg-gradient-to-br from-amber-50 to-orange-100 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200/50 dark:border-amber-800/30">
+              <div class="p-8 text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-lg">
+                  <span class="text-3xl">🏡</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white font-display">Home Living</h3>
+                <p class="text-gray-600 dark:text-dark-300 text-sm mb-4">Transform your space into a sanctuary</p>
+                <div class="flex items-center justify-center text-amber-600 dark:text-amber-400 font-medium text-sm">
+                  <span>Explore</span>
+                  <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-r from-amber-500/0 to-amber-500/10 group-hover:from-amber-500/10 group-hover:to-amber-500/20 transition-all duration-300"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next-Gen Value Propositions -->
+    <section class="py-24 bg-gradient-to-br from-gray-50 via-blue-50/30 to-purple-50/30 dark:from-dark-900 dark:via-blue-900/10 dark:to-purple-900/10" aria-labelledby="zyvloo-promise">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-20 animate-slide-up">
+          <h2 id="zyvloo-promise" class="text-5xl md:text-6xl font-bold font-display mb-6 text-gray-900 dark:text-white">
+            The <span class="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">Zyvloo</span> Promise
+          </h2>
+          <p class="text-xl text-gray-600 dark:text-dark-300 max-w-3xl mx-auto font-light leading-relaxed">
+            Pioneering the future of commerce with innovation, sustainability, and unmatched customer experience
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-12">
+          <div class="text-center group animate-slide-up">
+            <div class="relative w-24 h-24 mx-auto mb-8">
+              <div class="w-24 h-24 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-3xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-2xl animate-glow">
+                <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+              <div class="absolute -top-2 -right-2 w-6 h-6 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full animate-bounce"></div>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white font-display">Lightning Speed Delivery</h3>
+            <p class="text-gray-600 dark:text-dark-300 leading-relaxed">AI-optimized logistics network delivers your orders in record time. Same-day delivery available across major cities with carbon-neutral packaging.</p>
+          </div>
+
+          <div class="text-center group animate-slide-up" style="animation-delay: 0.2s;">
+            <div class="relative w-24 h-24 mx-auto mb-8">
+              <div class="w-24 h-24 bg-gradient-to-br from-green-500 via-teal-500 to-cyan-500 rounded-3xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-2xl animate-glow">
+                <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+              </div>
+              <div class="absolute -top-2 -right-2 w-6 h-6 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full animate-pulse"></div>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white font-display">AI-Curated Excellence</h3>
+            <p class="text-gray-600 dark:text-dark-300 leading-relaxed">Machine learning algorithms analyze millions of data points to curate the perfect products for you. Quality guaranteed through blockchain verification.</p>
+          </div>
+
+          <div class="text-center group animate-slide-up" style="animation-delay: 0.4s;">
+            <div class="relative w-24 h-24 mx-auto mb-8">
+              <div class="w-24 h-24 bg-gradient-to-br from-purple-500 via-pink-500 to-rose-500 rounded-3xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-2xl animate-glow">
+                <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+              </div>
+              <div class="absolute -top-2 -right-2 w-6 h-6 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full animate-spin-slow"></div>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white font-display">Next-Gen Security</h3>
+            <p class="text-gray-600 dark:text-dark-300 leading-relaxed">Quantum-encrypted transactions with biometric authentication. Multi-layer security protocols protect your data and ensure safe payments across all platforms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Futuristic Product Showcase -->
+    <section class="py-24 bg-white dark:bg-dark-950" aria-labelledby="trending-products">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-20 animate-slide-up">
+          <h2 id="trending-products" class="text-5xl md:text-6xl font-bold font-display mb-6 text-gray-900 dark:text-white">
+            <span class="bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent">Trending</span> Innovations
+          </h2>
+          <p class="text-xl text-gray-600 dark:text-dark-300 max-w-3xl mx-auto font-light leading-relaxed">
+            Discover the products that are shaping tomorrow, handpicked by our AI and loved by our community
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Ultra-Modern Product Cards -->
+          <div class="group animate-slide-up">
+            <div class="bg-white dark:bg-dark-900 rounded-3xl shadow-xl dark:shadow-2xl overflow-hidden hover-lift glass-light dark:glass-dark border border-gray-200/50 dark:border-dark-700/50">
+              <div class="relative overflow-hidden">
+                <img src="https://placehold.co/400x400/6366f1/ffffff?text=iPhone+15+Pro" alt="iPhone 15 Pro Max Titanium" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                  <span class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-2 py-1 rounded-full text-xs font-bold">🔥 Hot</span>
+                  <span class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-2 py-1 rounded-full text-xs font-bold">✨ AI Pick</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold text-lg text-gray-900 dark:text-white mb-2 font-display">iPhone 15 Pro Max</h4>
+                <p class="text-gray-600 dark:text-dark-400 text-sm mb-4">Titanium build • A17 Pro chip • Advanced camera system</p>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">₹1,34,999</span>
+                  <div class="flex text-yellow-400">
+                    <span class="text-sm">★★★★★</span>
+                    <span class="text-xs text-gray-500 dark:text-dark-400 ml-1">(4.9)</span>
+                  </div>
+                </div>
+                <button class="w-full bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-500 dark:to-purple-500 text-white font-semibold py-3 rounded-2xl hover:shadow-xl hover:scale-105 transition-all duration-300 group flex items-center justify-center space-x-2">
+                  <span>Add to Cart</span>
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17M17 13v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6.1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group animate-slide-up" style="animation-delay: 0.1s;">
+            <div class="bg-white dark:bg-dark-900 rounded-3xl shadow-xl dark:shadow-2xl overflow-hidden hover-lift glass-light dark:glass-dark border border-gray-200/50 dark:border-dark-700/50">
+              <div class="relative overflow-hidden">
+                <img src="https://placehold.co/400x400/10b981/ffffff?text=Organic+Superfood+Mix" alt="Premium Organic Superfood Mix" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                  <span class="bg-gradient-to-r from-green-500 to-teal-500 text-white px-2 py-1 rounded-full text-xs font-bold">🌱 Organic</span>
+                  <span class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-2 py-1 rounded-full text-xs font-bold">🏆 Award</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold text-lg text-gray-900 dark:text-white mb-2 font-display">Superfood Power Mix</h4>
+                <p class="text-gray-600 dark:text-dark-400 text-sm mb-4">Quinoa • Chia seeds • Goji berries • Premium blend</p>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-2xl font-bold bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">₹599</span>
+                  <div class="flex text-yellow-400">
+                    <span class="text-sm">★★★★★</span>
+                    <span class="text-xs text-gray-500 dark:text-dark-400 ml-1">(4.8)</span>
+                  </div>
+                </div>
+                <button class="w-full bg-gradient-to-r from-green-600 to-teal-600 dark:from-green-500 dark:to-teal-500 text-white font-semibold py-3 rounded-2xl hover:shadow-xl hover:scale-105 transition-all duration-300 group flex items-center justify-center space-x-2">
+                  <span>Add to Cart</span>
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17M17 13v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6.1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group animate-slide-up" style="animation-delay: 0.2s;">
+            <div class="bg-white dark:bg-dark-900 rounded-3xl shadow-xl dark:shadow-2xl overflow-hidden hover-lift glass-light dark:glass-dark border border-gray-200/50 dark:border-dark-700/50">
+              <div class="relative overflow-hidden">
+                <img src="https://placehold.co/400x400/ec4899/ffffff?text=Designer+Collection" alt="Luxury Designer Evening Dress" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                  <span class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-2 py-1 rounded-full text-xs font-bold">✨ New</span>
+                  <span class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-2 py-1 rounded-full text-xs font-bold">👑 Luxury</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold text-lg text-gray-900 dark:text-white mb-2 font-display">Ethereal Evening Dress</h4>
+                <p class="text-gray-600 dark:text-dark-400 text-sm mb-4">Silk blend • Hand-crafted • Limited edition design</p>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-2xl font-bold bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">₹4,999</span>
+                  <div class="flex text-yellow-400">
+                    <span class="text-sm">★★★★★</span>
+                    <span class="text-xs text-gray-500 dark:text-dark-400 ml-1">(5.0)</span>
+                  </div>
+                </div>
+                <button class="w-full bg-gradient-to-r from-pink-600 to-rose-600 dark:from-pink-500 dark:to-rose-500 text-white font-semibold py-3 rounded-2xl hover:shadow-xl hover:scale-105 transition-all duration-300 group flex items-center justify-center space-x-2">
+                  <span>Add to Cart</span>
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17M17 13v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6.1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group animate-slide-up" style="animation-delay: 0.3s;">
+            <div class="bg-white dark:bg-dark-900 rounded-3xl shadow-xl dark:shadow-2xl overflow-hidden hover-lift glass-light dark:glass-dark border border-gray-200/50 dark:border-dark-700/50">
+              <div class="relative overflow-hidden">
+                <img src="https://placehold.co/400x400/8b5cf6/ffffff?text=AirPods+Pro+Max" alt="AirPods Pro Max Wireless Headphones" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                  <span class="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-2 py-1 rounded-full text-xs font-bold">🎵 Pro</span>
+                  <span class="bg-gradient-to-r from-orange-500 to-red-500 text-white px-2 py-1 rounded-full text-xs font-bold">#1 Seller</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div class="p-6">
+                <h4 class="font-bold text-lg text-gray-900 dark:text-white mb-2 font-display">AirPods Pro Max</h4>
+                <p class="text-gray-600 dark:text-dark-400 text-sm mb-4">Spatial audio • Active noise cancellation • Premium build</p>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">₹59,999</span>
+                  <div class="flex text-yellow-400">
+                    <span class="text-sm">★★★★★</span>
+                    <span class="text-xs text-gray-500 dark:text-dark-400 ml-1">(4.9)</span>
+                  </div>
+                </div>
+                <button class="w-full bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-500 dark:to-blue-500 text-white font-semibold py-3 rounded-2xl hover:shadow-xl hover:scale-105 transition-all duration-300 group flex items-center justify-center space-x-2">
+                  <span>Add to Cart</span>
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17M17 13v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6.1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cosmic Newsletter Section -->
+    <section class="relative py-24 overflow-hidden" aria-labelledby="newsletter-signup">
+      <div class="absolute inset-0 bg-cosmic-dark"></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-900/50 via-purple-900/50 to-pink-900/50"></div>
+      
+      <!-- Animated Background Elements -->
+      <div class="absolute top-20 left-20 w-64 h-64 bg-gradient-to-r from-blue-400/30 to-cyan-400/30 rounded-full blur-3xl animate-float"></div>
+      <div class="absolute bottom-20 right-20 w-80 h-80 bg-gradient-to-r from-purple-400/30 to-pink-400/30 blob-shape blur-2xl animate-pulse-slow"></div>
+      
+      <div class="relative z-10 container mx-auto px-6 text-center">
+        <div class="max-w-4xl mx-auto animate-fade-in">
+          <h2 id="newsletter-signup" class="text-5xl md:text-6xl font-bold font-display mb-6 text-white">
+            Join Our <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Cosmic</span> Community
+          </h2>
+          <p class="text-xl text-gray-200 mb-12 font-light leading-relaxed">
+            Be the first to explore new dimensions of shopping. Get exclusive access to limited collections, 
+            member-only experiences, and personalized recommendations powered by advanced AI
+          </p>
+          
+          <form class="max-w-2xl mx-auto mb-8" aria-label="Subscribe to newsletter">
+            <div class="flex flex-col sm:flex-row gap-4">
+              <input 
+                type="email" 
+                placeholder="Enter your email for the future" 
+                required 
+                class="flex-1 px-6 py-4 rounded-2xl glass-dark text-white placeholder-gray-300 border-0 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all font-medium"
+                aria-label="Email address"
+              />
+              <button 
+                type="submit" 
+                class="bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold py-4 px-8 rounded-2xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 whitespace-nowrap flex items-center justify-center space-x-2 hover:animate-glow"
+              >
+                <span>Launch Into Future</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+          
+          <div class="flex items-center justify-center space-x-8 text-gray-300">
+            <div class="flex items-center space-x-2">
+              <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="text-sm">Zero spam guarantee</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="text-sm">Unsubscribe anytime</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <svg class="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="text-sm">Exclusive member benefits</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Futuristic Footer -->
+  <footer class="bg-dark-950 text-dark-200 transition-colors duration-300" aria-label="Footer">
+    <div class="container mx-auto px-6 py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+        <!-- Enhanced Brand Section -->
+        <div class="col-span-2 md:col-span-1">
+          <div class="flex items-center space-x-3 mb-8">
+            <div class="relative">
+              <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl">
+                <span class="text-white font-bold text-2xl font-display">Z</span>
+              </div>
+              <div class="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full animate-pulse"></div>
+            </div>
+            <div>
+              <span class="text-2xl font-bold text-white font-display">Zyvloo</span>
+              <div class="text-xs text-dark-400 font-medium -mt-1">Next-Gen Commerce</div>
+            </div>
+          </div>
+          <p class="text-dark-400 mb-8 leading-relaxed">
+            Pioneering the future of premium shopping with AI-driven personalization, sustainable practices, and unparalleled customer experiences.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center hover:scale-110 hover:animate-glow transition-all duration-300 group" aria-label="Facebook">
+              <svg class="w-6 h-6 text-white group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="#" class="w-12 h-12 bg-gradient-to-r from-pink-600 to-rose-700 rounded-2xl flex items-center justify-center hover:scale-110 hover:animate-glow transition-all duration-300 group" aria-label="Instagram">
+              <svg class="w-6 h-6 text-white group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.621 5.367 11.988 11.988 11.988c6.62 0 11.987-5.367 11.987-11.988C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297L3.75 16.988l1.297-1.376c-.807-.875-1.297-2.026-1.297-3.323s.49-2.448 1.297-3.323L3.75 7.589l1.376 1.297c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297l1.376-1.297-1.297 1.377c.807.875 1.297 2.026 1.297 3.323s-.49 2.448-1.297 3.323l1.297 1.376-1.376-1.297c-.875.807-2.026 1.297-3.323 1.297z"/>
+              </svg>
+            </a>
+            <a href="#" class="w-12 h-12 bg-gradient-to-r from-gray-600 to-gray-700 rounded-2xl flex items-center justify-center hover:scale-110 hover:animate-glow transition-all duration-300 group" aria-label="Twitter">
+              <svg class="w-6 h-6 text-white group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Enhanced Links Sections -->
+        <div>
+          <h4 class="font-semibold text-white mb-8 text-lg font-display flex items-center">
+            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+            Quick Access
+          </h4>
+          <ul class="space-y-4">
+            <li><a href="#" class="hover:text-blue-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Home
+            </a></li>
+            <li><a href="#" class="hover:text-blue-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              About Us
+            </a></li>
+            <li><a href="#" class="hover:text-blue-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Contact Us
+            </a></li>
+            <li><a href="#" class="hover:text-blue-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Track Order
+            </a></li>
+            <li><a href="#" class="hover:text-blue-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Careers
+            </a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white mb-8 text-lg font-display flex items-center">
+            <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+            Policies
+          </h4>
+          <ul class="space-y-4">
+            <li><a href="#" class="hover:text-purple-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Privacy Policy
+            </a></li>
+            <li><a href="#" class="hover:text-purple-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Refund Policy
+            </a></li>
+            <li><a href="#" class="hover:text-purple-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Shipping Policy
+            </a></li>
+            <li><a href="#" class="hover:text-purple-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Terms of Service
+            </a></li>
+            <li><a href="#" class="hover:text-purple-400 transition-colors duration-300 flex items-center group">
+              <svg class="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+              Cookie Policy
+            </a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white mb-8 text-lg font-display flex items-center">
+            <span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>
+            Get in Touch
+          </h4>
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3 group">
+              <div class="w-6 h-6 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-medium text-white">Email Support</p>
+                <p class="text-dark-400 text-sm">support@zyvloo.com</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 group">
+              <div class="w-6 h-6 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-medium text-white">24/7 Support</p>
+                <p class="text-dark-400 text-sm">+91 98765 43210</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 group">
+              <div class="w-6 h-6 bg-gradient-to-r from-pink-500 to-rose-500 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-medium text-white">Headquarters</p>
+                <p class="text-dark-400 text-sm">Hyderabad, Telangana<br>India - 500001</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-dark-800 pt-8 text-center">
+        <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+          <p class="text-dark-500 text-sm">
+            &copy; 2025 Zyvloo Commerce Pvt. Ltd. All rights reserved.
+          </p>
+          <p class="text-dark-400 text-sm">
+            Crafted with <span class="text-red-500 animate-pulse">♥</span> for the future of shopping
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dark Mode Toggle Script -->
+  <script>
+    // Initialize dark mode from localStorage or default to light
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    // Toggle dark mode
+    function toggleDarkMode() {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.theme = 'light';
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.theme = 'dark';
+      }
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Add scroll effects
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const rate = scrolled * -0.5;
+      const parallax = document.querySelector('.hero-parallax');
+      if (parallax) {
+        parallax.style.transform = `translateY(${rate}px)`;
+      }
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationDelay = '0s';
+          entry.target.style.animationFillMode = 'forwards';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all animated elements
+    document.querySelectorAll('.animate-slide-up, .animate-fade-in').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
